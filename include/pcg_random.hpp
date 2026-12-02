@@ -111,12 +111,14 @@
     #define PCG_EBO
 #endif
 
+#ifndef PCG_NODISCARD
 #if __cplusplus >= 201703L || (defined(_MSVC_LANG) && _MSVC_LANG >= 201703L)
     #define PCG_NODISCARD [[nodiscard]]
 #elif defined(__GNUC__) || defined(__clang__)
     #define PCG_NODISCARD __attribute__((warn_unused_result))
 #else
     #define PCG_NODISCARD
+#endif
 #endif
 
 /*

@@ -44,7 +44,6 @@
 #include <utility>
 #include <locale>
 #include <iterator>
-#include <limits>
 
 #if __cplusplus >= 202002L || (defined(_MSVC_LANG) && _MSVC_LANG >= 202002L) || defined(PCG_USE_BIT_HEADER)
     #include <bit>
@@ -66,6 +65,24 @@
     #pragma warning(disable:4127) // conditional expression is constant
 #else
     #define PCG_NOINLINE
+#endif
+
+/*
+ * PCG_NODISCARD marks functions whose return value must not be ignored.
+ *
+ * It is also defined by pcg_random.hpp; it is repeated here (guarded) because
+ * this header uses it itself (generate_one, bounded_rand). Keeping the
+ * definition local means <pcg_extras.hpp> can be included on its own without
+ * having to pull in <pcg_random.hpp> first.
+ */
+#ifndef PCG_NODISCARD
+#if __cplusplus >= 201703L || (defined(_MSVC_LANG) && _MSVC_LANG >= 201703L)
+#define PCG_NODISCARD [[nodiscard]]
+#elif defined(__GNUC__) || defined(__clang__)
+#define PCG_NODISCARD __attribute__((warn_unused_result))
+#else
+#define PCG_NODISCARD
+#endif
 #endif
 
 /*
